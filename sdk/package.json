@@ -1,0 +1,44 @@
+{
+  "name": "@mierkhat/sdk",
+  "version": "0.1.0",
+  "type": "module",
+  "files": [
+    "dist",
+    "deployments"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "rm -rf dist && tsc",
+    "test": "vitest run",
+    "check:deployments": "tsx scripts/check-deployments.ts",
+    "typecheck:scripts": "tsc --project tsconfig.scripts.json --noEmit",
+    "check:restoration": "tsx scripts/check-testnet-restoration.ts"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.0",
+    "tsx": "4.20.6",
+    "typescript": "7.0.2",
+    "vitest": "5.0.5"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mierkhat/backend.git",
+    "directory": "sdk"
+  },
+  "bugs": {
+    "url": "https://github.com/Mierkhat/backend/issues"
+  },
+  "homepage": "https://github.com/Mierkhat/backend#readme",
+  "description": "Transaction preparation, verification, signing and recovery for Mierkhat."
+}
